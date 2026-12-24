@@ -1,0 +1,25 @@
+title: Linux Local Account Created via useradd
+id: 7c4e1b2a-9d3f-4e8a-b6a1-5f0c2d7e9a41
+status: experimental
+description: Detects execution of useradd, which may indicate an adversary creating a local account for persistence.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+author: mini-SOC Lab
+date: 2026/12/22
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection_execve:
+        type: 'EXECVE'
+    keywords_useradd:
+        '|all':
+            - 'useradd'
+    condition: selection_execve and keywords_useradd
+falsepositives:
+    - Legitimate user onboarding by an administrator
+    - Configuration management tools creating service accounts
+level: medium
